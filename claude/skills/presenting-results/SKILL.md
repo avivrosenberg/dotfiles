@@ -23,6 +23,14 @@ tables or diagrams, with short text. Use text alone only when a visual adds noth
   show it.
 - Figure title: bold, left-aligned, about 14 pt, says what is shown, with 1-2 plain lines below
   on how to read it and no conclusions (rule 1 of `self-explanatory-figures`).
+- The title is short (key details only)
+- The title and the reading lines are not wider than the axes to prevent empty space on
+  the right.
+- Each panel has a title with its specific meaning (e.g. "ratio: model A / model B").
+  Axis labels (x and y) are short (name and unit); never put crucial meaning only in an axis
+  label (rule 2 of `self-explanatory-figures`).
+- One shared legend only if the panels share the marks and their meaning. Else, one legend
+  per panel or separate figures (rule 6 of `self-explanatory-figures`).
 
 ## Tables
 
