@@ -7,10 +7,10 @@ Defaults for a report page.
 
 ## Principles
 
-1. **Question first.** The heading of a step is usually its question.
-   - Validation and descriptive EDA steps can have a descriptive heading.
+1. **Question first.** The heading of a section is usually its question.
+   - Validation and descriptive EDA sections can have a descriptive heading.
 
-2. **Context just in time.** Methods, math and data subsets go in the step that needs them.
+2. **Context just in time.** Methods, math and data subsets go in the section that needs them.
    - This can repeat details. That is fine.
    - Up front: only the data overview and shared definitions.
 
@@ -43,22 +43,23 @@ Defaults for a report page.
    - Then: "Runs: `<ids>`. Last update `<date>`."
    - A link back to `index.html`.
 
-2. **Questions** this notebook addresses, one line each, as in the index.
+2. **Part:** the part of the project this report belongs to (an RQ, or a part such as
+   "Data and EDA"), as in the index, with a link to it (`index.html#q1`).
 
-3. **Table of contents** (links to step anchors).
+3. **Table of contents** (links to section anchors).
 
 4. **Data overview:** runs, cohorts and splits.
    - A table of counts (subjects, sessions) per cohort and split.
-   - Short: the exact data and filters of each step are in its Methods.
+   - Short: the exact data and filters of each section are in its Methods.
 
-5. **Shared model or definitions** (only if several steps use them).
+5. **Shared model or definitions** (only if several sections use them).
    - A model that predicts what each figure should show is the strongest frame.
-   - Later steps confirm or break it.
+   - Later sections confirm or break it.
 
-6. **Steps,** ordered by the argument (see "Step block").
-   - Group related steps under one heading with a sub-question when it helps.
+6. **Sections,** ordered by the argument (see "Section block").
+   - Group related sections under one heading with a sub-question when it helps.
 
-7. **Other findings:** unexpected observations, with links to their steps.
+7. **Other findings:** unexpected observations, with links to their sections.
 
 8. **Open questions and next checks,** ordered by value.
    - WIP results are listed as pending.
@@ -69,18 +70,19 @@ Defaults for a report page.
    - items left out of the main flow;
    - reproducibility: notebook, commits, run ids, data snapshot date, changelog.
 
-Project-level parts are in the index (`index.md`): background, hypotheses, inputs, main conclusions.
+Project-level and part-level content is in the index (`index.md`): background, hypotheses,
+inputs, main conclusions.
 
-## Step block
+## Section block
 
-Template: `template/step.html`. Its comments mark the optional parts.
+Template: `template/section.html`. Its comments mark the optional parts.
 
 Core parts:
 
 - **Heading:** number and question or check, e.g. `2. Does the gap shrink with lambda?`
-  - No "Step" word.
+  - No "Section" or "Step" word.
   - A stable anchor (`id="s2"`) for links from the index and the hub.
-  - Sub-steps: `2.1`, `2.2`.
+  - Sub-sections: `2.1`, `2.2`.
 
 - **Why:** 1-2 lines.
   - What this result probes, and how it helps answer the question.
@@ -88,7 +90,7 @@ Core parts:
 - **How:** 1-2 sentences in simple words, with the one equation the reader needs.
   - Directly after it: the **Methods** toggle (see "Methods").
 
-- **Outputs** toggle, directly after Methods: the files of the step (figures, CSV tables,
+- **Outputs** toggle, directly after Methods: the files of the section (figures, CSV tables,
   diagrams) as relative links, with the code that made them. File paths go only here.
 
 - **Method diagram(s)** (for a non-trivial method), after the toggles.
@@ -115,10 +117,10 @@ Two related figures can share one "Why" and one "How".
 
 ## Methods
 
-The Methods toggle of each step describes the method of that step.
+The Methods toggle of each section describes the method of that section.
 
 - Write and check it with `research-methods` (load it first). Depth: *Full*.
-- Shape: the numbered steps of `template/step.html` (In, Out, How, Code lines).
+- Shape: the numbered steps of `template/section.html` (In, Out, How, Code lines).
 - A long toggle is fine: use the toggle for length, not for less detail.
 
 ## HTML layout
@@ -186,5 +188,5 @@ The Methods toggle of each step describes the method of that step.
 - Numbers have units, and the noise floor or null next to a difference.
   - Say "within noise" when it is.
 - Code names of metrics and variables in `backticks`, defined where they first appear.
-- One step per result. Other places cite it, they do not restate it.
+- One section per result. Other places cite it, they do not restate it.
 - Describe a figure once ("How to interpret"), then give observations.

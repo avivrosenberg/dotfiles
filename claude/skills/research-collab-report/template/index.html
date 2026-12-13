@@ -1,9 +1,11 @@
 <!doctype html>
 <!--
-Index page of the reports of one analysis or project (index.md). Copy it to reports/index.html,
+Index page of the reports of one project or version (index.md). Copy it to reports/index.html,
 fill it in, delete the comments and the example rows.
 Sections: Background and motivation, Hypotheses, Inputs, Reports, Main conclusions. No other sections.
-No new results here: each claim links the report step that holds it.
+Hypotheses, Reports and Main conclusions are grouped by part: an RQ (Q1, Q2) or a part that is
+not an RQ ("Data and EDA", "Checks"). One RQ and no other part: drop the part headings.
+No new results here: each claim links the report section that holds it.
 -->
 <html lang="en">
 <head>
@@ -36,30 +38,40 @@ No new results here: each claim links the report step that holds it.
 </nav>
 
 <main>
-<p class="provenance">Maintained by Claude from the reports below. Analysis folder <code>&lt;repo&gt;:&lt;path&gt;</code> at <code>&lt;sha&gt;</code>. Last update YYYY-MM-DD.</p>
+<p class="provenance">Maintained by Claude from the reports below. Analysis folder <code>&lt;repo&gt;:&lt;path&gt;</code>, version <code>v3</code> (if versioned), at <code>&lt;sha&gt;</code>. Last update YYYY-MM-DD.</p>
 
 <h1>Project name: the research question</h1>
 
 <section id="background">
 <h2>Background and motivation</h2>
 <!--
-The research question, why it matters, and what we know so far, in a few short paragraphs or bullets.
-For the whole project, not only for the steps that have reports. From the spec or plan (link it).
+Why the project exists, why it matters, and what we know so far, in a few short paragraphs or bullets.
+For the whole project, not only for the parts that have reports. From the spec or plan (link it).
+Then the parts: each RQ with its id and anchor target, and each part that is not an RQ with its purpose.
 -->
-<p><strong>Research question:</strong> ...?</p>
 <p>Why it matters: ...</p>
+<ul>
+<li><strong>Data and EDA:</strong> what we check before the RQs (data, preprocessing, sanity checks).</li>
+<li><strong>Q1:</strong> the research question?</li>
+<li><strong>Q2:</strong> the research question?</li>
+</ul>
 <p>Spec or plan: <a href="...">...</a></p>
 </section>
 
 <section id="hypotheses">
 <h2>Hypotheses</h2>
 <!--
-One line per hypothesis, with a stable id (H1, H2, ...) that the reports and conclusions cite.
-Say how each one is tested and in which plan step. A question with no hypothesis yet is fine (say so).
+Grouped by RQ. One line per hypothesis, with an id that is unique in the project (H1, H2, ...)
+and that the reports and conclusions cite. Say how each one is tested (which reports).
+An RQ with no hypothesis yet is fine (say so).
 -->
+<h3>Q1. Short question</h3>
 <ul>
-<li><strong>H1 (short name):</strong> the prediction. Tested in T3 by ...</li>
-<li><strong>H2 (short name):</strong> the prediction. Tested in T5 by ...</li>
+<li><strong>H1 (short name):</strong> the prediction. Tested in 020, 021 by ...</li>
+</ul>
+<h3>Q2. Short question</h3>
+<ul>
+<li><strong>H2 (short name):</strong> the prediction. Tested in 030 by ...</li>
 </ul>
 </section>
 
@@ -67,7 +79,7 @@ Say how each one is tested and in which plan step. A question with no hypothesis
 <h2>Inputs</h2>
 <!--
 What all the reports use: models (runs), data sets, reference data. Use tables, one row per item.
-Columns as the project needs (examples below). The exact subsets and counts of each step are in its Methods.
+Columns as the project needs (examples below). The exact subsets and counts of each report section are in its Methods.
 -->
 <h3>Models</h3>
 <div class="table-wrap"><table>
@@ -90,32 +102,42 @@ Columns as the project needs (examples below). The exact subsets and counts of e
 <section id="reports">
 <h2>Reports</h2>
 <!--
-One header row per plan step (name and status), then one row per report. Always one report per row.
-A step with no report yet: one gray row (tr.muted) with its planned work.
-No plan steps: leave out the header rows.
+One header row per part (name, notebook number range, status), then one row per report.
+Always one report per row. The header row has the anchor id that reports link to (id="q1", id="data").
+A planned report or a part with no report yet: one gray row (tr.muted) with its planned work.
+One RQ and no other part: leave out the header rows.
 -->
-<div class="table-wrap"><table class="steps">
+<div class="table-wrap"><table class="parts">
 <thead><tr><th class="text">Report</th><th class="text">Question</th><th class="text">Sections</th></tr></thead>
 <tbody>
-<tr class="step"><th colspan="3" class="text">T1. Step name<span class="status">done</span></th></tr>
+<tr class="part-row" id="data"><th colspan="3" class="text">Data and EDA (01x)<span class="status">done</span></th></tr>
 <tr><td class="text"><a href="010-data.html">010 Short name</a></td><td class="text">The question of the report?</td><td class="text"><a href="010-data.html#s1">1. Section name</a><br><a href="010-data.html#s2">2. Section name</a></td></tr>
-<tr class="step"><th colspan="3" class="text">T2. Step name<span class="status">planned</span></th></tr>
-<tr class="muted"><td class="text" colspan="3">The planned work of the step</td></tr>
+<tr><td class="text"><a href="checks.html">Pipeline checks</a></td><td class="text">The question of the report?</td><td class="text"><a href="checks.html#s1">1. Section name</a></td></tr>
+<tr class="part-row" id="q1"><th colspan="3" class="text">Q1. Short question (02x)<span class="status">in progress</span></th></tr>
+<tr><td class="text"><a href="020-topic.html">020 Short name</a></td><td class="text">The question of the report?</td><td class="text"><a href="020-topic.html#s1">1. Section name</a></td></tr>
+<tr class="muted"><td class="text" colspan="3">021 (planned): the planned work</td></tr>
+<tr class="part-row" id="q2"><th colspan="3" class="text">Q2. Short question (03x)<span class="status">planned</span></th></tr>
+<tr class="muted"><td class="text" colspan="3">The planned work of the part</td></tr>
 </tbody>
-<caption>One header row per plan step; one row per report. Gray rows: planned work, no report yet.</caption>
+<caption>One header row per part; one row per report. Gray rows: planned work, no report yet.</caption>
 </table></div>
 </section>
 
 <section id="conclusions">
 <h2>Main conclusions</h2>
 <!--
-Numbered, only as agreed with Aviv. Each one answers (part of) the question or a hypothesis (say which),
-and links the report steps that support it (report.html#s2). If none is agreed yet, keep the line below.
+Grouped by part, numbered, only as agreed with Aviv. Each one says which RQ or hypothesis it answers,
+and links the report sections that support it (report.html#s2). A part that is not an RQ can have
+conclusions too (for example "the stored embeddings are correct").
+A part with no agreed conclusion: "Not yet discussed."
 -->
+<h3>Data and EDA</h3>
+<p class="pending">Not yet discussed.</p>
+<h3>Q1. Short question</h3>
 <p class="pending">Not yet discussed.</p>
 <!--
 <ol>
-<li><strong>H1:</strong> the conclusion (<a href="010-data.html#s2">010, step 2</a>).</li>
+<li><strong>H1:</strong> the conclusion (<a href="020-topic.html#s2">020, section 2</a>).</li>
 </ol>
 -->
 </section>

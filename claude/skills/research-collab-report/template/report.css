@@ -142,7 +142,7 @@ details[open] > summary { border-bottom: 1px solid var(--rule); }
 details > :not(summary) { margin-left: 0.9rem; margin-right: 0.9rem; }
 details details { margin-left: 0.9rem; margin-right: 0.9rem; }
 
-.step-meta p { margin: 0.4em 0; }
+.section-meta p { margin: 0.4em 0; }
 .observations li { margin: 0.25em 0; }
 .pending { color: var(--muted); font-style: italic; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
@@ -170,7 +170,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 /* Rows kept for reference only (for example a left-out group) */
 tr.muted td { color: var(--muted); font-style: italic; }
 
-/* Index: one header row per plan step, report rows below it (table class "steps") */
-table.steps tr.step th { background: var(--accent-soft); border-top: 2px solid var(--accent); font-family: var(--font-display); font-size: 1rem; padding-top: 0.7em; }
-table.steps tr.step .status { float: right; font-family: var(--font-body); font-weight: 400; font-size: 0.86rem; color: var(--muted); }
-table.steps thead th { background: transparent; }
+/* Index: one header row per part, report rows below it (table class "parts") */
+table.parts tr.part-row th { background: var(--accent-soft); border-top: 2px solid var(--accent); font-family: var(--font-display); font-size: 1rem; padding-top: 0.7em; }
+table.parts tr.part-row .status { float: right; font-family: var(--font-body); font-weight: 400; font-size: 0.86rem; color: var(--muted); }
+table.parts thead th { background: transparent; }

@@ -94,7 +94,7 @@ Format-agnostic. The format files say how it is written.
 Every slide has them, also fixed and result slides.
 
 - Write and check them with `research-methods` (method text, depth, layout).
-- Link the source report step.
+- Link the source report section.
 - Data subsets and nuances that the audience does not need to read the result go here, not on the slide.
 - A long Methods part is split in parts.
   - Sub-slides in HTML, sub-headings in a Notion toggle.
@@ -104,7 +104,7 @@ Depth follows the level (`planning.md`):
 
 - research team: *Full*;
 - technical: *Brief*;
-- high-level: *Plain* (plus a link to the report step).
+- high-level: *Plain* (plus a link to the report section).
 
 Slide limits for method content:
 
