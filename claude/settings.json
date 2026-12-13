@@ -54,13 +54,19 @@
   },
   "enabledPlugins": {
     "skill-creator@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": false
+    "paperpile@paperpile": true
   },
   "extraKnownMarketplaces": {
     "obsidian-skills": {
       "source": {
         "source": "github",
         "repo": "kepano/obsidian-skills"
+      }
+    },
+    "paperpile": {
+      "source": {
+        "source": "github",
+        "repo": "Paperpile/agent-plugins"
       }
     }
   },
