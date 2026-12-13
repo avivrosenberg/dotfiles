@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+Index page of the reports of one analysis or project (index.md). Copy it to reports/index.html,
+fill it in, delete the comments and the example rows.
+Sections: Background and motivation, Hypotheses, Inputs, Reports, Main conclusions. No other sections.
+No new results here: each claim links the report step that holds it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:wght@600&display=swap">
+<link rel="stylesheet" href="assets/report.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, svg: { fontCache: "global" } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script defer src="assets/report.js"></script>
+<title>Short project name</title>
+</head>
+<body>
+<div class="page">
+
+<nav class="toc" aria-label="Contents">
+  <p class="label">Contents</p>
+  <ol>
+    <li><a href="#background">Background and motivation</a></li>
+    <li><a href="#hypotheses">Hypotheses</a></li>
+    <li><a href="#inputs">Inputs</a></li>
+    <li><a href="#reports">Reports</a></li>
+    <li><a href="#conclusions">Main conclusions</a></li>
+  </ol>
+  <!-- Optional: a link to a parent index that links several analysis indexes. -->
+</nav>
+
+<main>
+<p class="provenance">Maintained by Claude from the reports below. Analysis folder <code>&lt;repo&gt;:&lt;path&gt;</code> at <code>&lt;sha&gt;</code>. Last update YYYY-MM-DD.</p>
+
+<h1>Project name: the research question</h1>
+
+<section id="background">
+<h2>Background and motivation</h2>
+<!--
+The research question, why it matters, and what we know so far, in a few short paragraphs or bullets.
+For the whole project, not only for the steps that have reports. From the spec or plan (link it).
+-->
+<p><strong>Research question:</strong> ...?</p>
+<p>Why it matters: ...</p>
+<p>Spec or plan: <a href="...">...</a></p>
+</section>
+
+<section id="hypotheses">
+<h2>Hypotheses</h2>
+<!--
+One line per hypothesis, with a stable id (H1, H2, ...) that the reports and conclusions cite.
+Say how each one is tested and in which plan step. A question with no hypothesis yet is fine (say so).
+-->
+<ul>
+<li><strong>H1 (short name):</strong> the prediction. Tested in T3 by ...</li>
+<li><strong>H2 (short name):</strong> the prediction. Tested in T5 by ...</li>
+</ul>
+</section>
+
+<section id="inputs">
+<h2>Inputs</h2>
+<!--
+What all the reports use: models (runs), data sets, reference data. Use tables, one row per item.
+Columns as the project needs (examples below). The exact subsets and counts of each step are in its Methods.
+-->
+<h3>Models</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>What differs</th><th>Run (W&amp;B / DCX)</th><th>Architecture</th><th>Checkpoints</th></tr></thead>
+<tbody>
+<tr><td class="text">Name</td><td class="text">target, data, ...</td><td class="text"><code>wandb-name</code> / <code>dcx-id</code></td><td class="text">...</td><td class="text">...</td></tr>
+</tbody>
+<caption>One line on what the models have in common and what differs between them.</caption>
+</table></div>
+
+<h3>Data</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Data set</th><th>What it is</th><th>Unit and counts</th><th>Used for</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="text">Name</td><td class="text">...</td><td class="text">1854 concepts, 26,107 images</td><td class="text">H1, H2</td><td class="text">OSF, local path, ...</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="reports">
+<h2>Reports</h2>
+<!--
+One header row per plan step (name and status), then one row per report. Always one report per row.
+A step with no report yet: one gray row (tr.muted) with its planned work.
+No plan steps: leave out the header rows.
+-->
+<div class="table-wrap"><table class="steps">
+<thead><tr><th class="text">Report</th><th class="text">Question</th><th class="text">Sections</th></tr></thead>
+<tbody>
+<tr class="step"><th colspan="3" class="text">T1. Step name<span class="status">done</span></th></tr>
+<tr><td class="text"><a href="010-data.html">010 Short name</a></td><td class="text">The question of the report?</td><td class="text"><a href="010-data.html#s1">1. Section name</a><br><a href="010-data.html#s2">2. Section name</a></td></tr>
+<tr class="step"><th colspan="3" class="text">T2. Step name<span class="status">planned</span></th></tr>
+<tr class="muted"><td class="text" colspan="3">The planned work of the step</td></tr>
+</tbody>
+<caption>One header row per plan step; one row per report. Gray rows: planned work, no report yet.</caption>
+</table></div>
+</section>
+
+<section id="conclusions">
+<h2>Main conclusions</h2>
+<!--
+Numbered, only as agreed with Aviv. Each one answers (part of) the question or a hypothesis (say which),
+and links the report steps that support it (report.html#s2). If none is agreed yet, keep the line below.
+-->
+<p class="pending">Not yet discussed.</p>
+<!--
+<ol>
+<li><strong>H1:</strong> the conclusion (<a href="010-data.html#s2">010, step 2</a>).</li>
+</ol>
+-->
+</section>
+
+</main>
+</div>
+</body>
+</html>

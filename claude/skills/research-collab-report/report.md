@@ -69,7 +69,7 @@ Defaults for a report page.
    - items left out of the main flow;
    - reproducibility: notebook, commits, run ids, data snapshot date, changelog.
 
-Question-level parts are in the index (`index.md`): motivation, short answer, global conclusions, caveats.
+Project-level parts are in the index (`index.md`): background, hypotheses, inputs, main conclusions.
 
 ## Step block
 

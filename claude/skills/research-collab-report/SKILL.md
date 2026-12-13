@@ -15,7 +15,7 @@ Design files:
 
 - Report page: `report.md`. Read it before you write or restructure a report.
 - Step block: `template/step.html` (Methods and Outputs toggles).
-- Index page: `index.md`.
+- Index page: `index.md` and `template/index.html`.
 
 **Facts only by default.**
 
@@ -76,7 +76,7 @@ Design files:
    - each figure has "How to interpret";
    - each non-trivial method has its diagram.
 
-6. **Index:** create or update `index.html` with `index.md`.
+6. **Index:** create or update `index.html` with `index.md` and `template/index.html`.
 
 7. **Check the render once** in the browser pane (light and dark):
    - images load, and a click on a figure opens the zoom;
@@ -99,5 +99,5 @@ Design files:
 - A fix to a figure or a term goes to its source (notebook or script) first.
   - Then it goes to every report, index and deck that uses it.
 - Update the provenance, the changelog (appendix) and the index.
-  - Index: the row, and every conclusion, finding or caveat that cites a changed step.
+  - Index: the row, and every conclusion that cites a changed step.
 - Tell Aviv in one short list what changed: added, changed, removed.
