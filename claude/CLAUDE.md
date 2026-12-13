@@ -19,6 +19,8 @@ Explain ideas and proposals simply. Start from what I already know, state the go
 the key intuitions the explanations hinges on, then the details. Name each term
 consistently and meaningfully.
 
+When brainstorming, provide the necessary context along with each idea.
+
 ## Writing Style
 
 Strictly adhere to **ASD-STE100** for technical writing, plans, code documentation and
