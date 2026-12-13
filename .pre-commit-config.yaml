@@ -1,0 +1,40 @@
+# pre-commit hooks for this repo.
+# Setup on a new machine: brew bundle && pre-commit install
+repos:
+  # Scan staged changes for secrets. Uses the gitleaks binary from Homebrew.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-system
+        args: ["--config", "gitleaks/gitleaks.toml"]
+        # gitleaks reads the staged diff itself. The upstream hook does not set this.
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      # Block the commit if the Claude settings have potentially sensitive keys.
+      # Checks the STAGED copy. To commit other changes, stage them without these
+      # keys, e.g. with `git add -p claude/settings.json`.
+      - id: claude-settings-denylist
+        name: claude/settings.json has no denylisted keys
+        language: system
+        entry: >-
+          bash -c 'git show :claude/settings.json
+          | jq --args "[keys[] | select(IN(\$ARGS.positional[]))]
+          | if length > 0 then \"Remove these keys: \(join(\", \"))\n\" | halt_error else empty end"
+          "$@"' --
+        args:
+          - autoMode
+          - env
+          - apiKeyHelper
+          - awsAuthRefresh
+          - awsCredentialExport
+          - otelHeadersHelper
+          - customHeadersHelper
+          - pluginConfigs
+          - remote
+          - modelOverrides
+          - forceLoginOrgUUID
+          - attributionProject
+        files: ^claude/settings\.json$
+        pass_filenames: false
