@@ -1,0 +1,4 @@
+# gitleaks config for this repo: the default rules. Add custom [[rules]] below.
+
+[extend]
+useDefault = true
