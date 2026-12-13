@@ -73,6 +73,8 @@ Question-level parts are in the index (`index.md`): motivation, short answer, gl
 
 ## Step block
 
+Template: `template/step.html`. Its comments mark the optional parts.
+
 Core parts:
 
 - **Heading:** number and question or check, e.g. `2. Does the gap shrink with lambda?`
@@ -86,7 +88,10 @@ Core parts:
 - **How:** 1-2 sentences in simple words, with the one equation the reader needs.
   - Directly after it: the **Methods** toggle (see "Methods").
 
-- **Method diagram(s)** (for a non-trivial method), directly after "How".
+- **Outputs** toggle, directly after Methods: the files of the step (figures, CSV tables,
+  diagrams) as relative links, with the code that made them. File paths go only here.
+
+- **Method diagram(s)** (for a non-trivial method), after the toggles.
   - Follow `research-methods`.
   - Take it from `<repo_out_dir>/<analysis_name>/diagrams/`. If none exists, make it, save it there, and tell Aviv.
   - Presentations reuse it.
@@ -113,6 +118,7 @@ Two related figures can share one "Why" and one "How".
 The Methods toggle of each step describes the method of that step.
 
 - Write and check it with `research-methods` (load it first). Depth: *Full*.
+- Shape: the numbered steps of `template/step.html` (In, Out, How, Code lines).
 - A long toggle is fine: use the toggle for length, not for less detail.
 
 ## HTML layout

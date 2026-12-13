@@ -1,0 +1,82 @@
+<!--
+Step block of a report page (report.md, "Step block"). Copy it, fill it in, delete the comments.
+Optional parts are marked "optional". Repeat or drop parts as the step needs.
+-->
+<section id="s2">
+<h2>2. Does the gap shrink with lambda?</h2>
+<div class="step-meta">
+<p><strong>Why:</strong> what this result probes, and how it helps answer the question.</p>
+<p><strong>How:</strong> 1-2 sentences in simple words, with the one equation the reader needs.</p>
+</div>
+
+<details>
+<summary>Methods</summary>
+<!--
+Numbered steps, from the data to the figure or table shown (research-methods, depth Full).
+- Any number of steps. A complex step can hold sub-steps (a nested <ol>).
+- In: can be "Out of step k".
+- Out: what the step makes (name, symbol, shape). No equation here.
+- How (optional): the equation(s) that make the Out, then each new symbol in a bullet.
+  Leave it out for a trivial step (load, filter).
+- Code (optional): module.py:function, on its own line.
+- No output file paths here: they go in Outputs.
+-->
+<ol class="method-steps">
+<li><strong>Load the embeddings</strong>
+  <ul>
+  <li>In: the stored embeddings of each run (run ids, epoch).</li>
+  <li>Out: $X \in \mathbb{R}^{N \times d}$, the raw CLS embeddings, one row $x_i$ per image ($N = 26{,}107$, $d = 384$).</li>
+  <li>Code: <code>module.py:load_embeddings</code></li>
+  </ul></li>
+<li><strong>Offset share</strong>
+  <ul>
+  <li>In: $X$ (Out of step 1).</li>
+  <li>Out: the offset share $s$, one value per run.</li>
+  <li>How:
+  $$\mu = \frac{1}{N} \sum_i \lVert x_i \rVert, \qquad \bar x = \frac{1}{N} \sum_i x_i, \qquad s = \frac{\lVert \bar x \rVert}{\mu}$$
+    <ul>
+    <li>$\mu$: the mean norm; $\bar x \in \mathbb{R}^d$: the mean embedding.</li>
+    <li>$s = 0$: centered at the origin; $s = 1$: all embeddings are equal.</li>
+    </ul></li>
+  <li>Code: <code>module.py:offset_share</code></li>
+  </ul></li>
+</ol>
+<!-- Optional, only when they apply. Otherwise one line: "Statistics: n/a (descriptive)." -->
+<p><strong>Statistics:</strong> the test, the CI method, resamples or folds, seeds.</p>
+<!-- Optional: parameter values with their reasons; a small table if there are several. -->
+<p><strong>Parameters:</strong> value (reason).</p>
+</details>
+
+<details>
+<summary>Outputs</summary>
+<!--
+The files of this step, as relative links: figures, CSV tables, diagrams.
+Say what each file is and which figure or table on this page it backs.
+Group the files by the code that made them when there is more than one source.
+-->
+<ul>
+<li>Notebook <code>020-gap.py</code>, section "Gap per lambda"
+  <ul>
+  <li><a href="../tables/020-gap/gap.csv"><code>tables/020-gap/gap.csv</code></a>: the table below.</li>
+  <li><a href="../figures/020-gap/gap.png"><code>figures/020-gap/gap.png</code></a>: the figure below.</li>
+  </ul></li>
+</ul>
+</details>
+
+<!-- Method diagram(s), for a non-trivial method (research-methods). -->
+<!-- Optional: <p><strong>Expectation:</strong> ...</p> -->
+
+<figure>
+<img src="../figures/020-gap/gap.png" alt="...">
+<figcaption>One line on what the figure shows.</figcaption>
+</figure>
+<p><strong>How to interpret:</strong> axes, colors, what one point is, what "no effect" looks like.</p>
+
+<!-- Optional: a table in <div class="table-wrap">, with what each column means and the rule for bold values. -->
+
+<div><strong>Observations:</strong>
+<ul>
+<li>Facts only, the few most important ones.</li>
+</ul></div>
+<p class="pending">Conclusion: not yet discussed.</p>
+</section>

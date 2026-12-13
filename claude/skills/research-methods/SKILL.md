@@ -20,12 +20,17 @@ Write it from the code, not from memory or from notebook markdown.
 
 **Write numbered steps, from the data to the table or figure shown.**
 
-- Each step has an input, an operation and an output.
+- Each step has an input, an operation and an output, on separate lines:
+  - In: the objects it uses (shape, count), or "Out of step k";
+  - Out: what it makes (name, symbol, shape), not how;
+  - How (optional for a trivial step): the equation(s) that make the Out, and the new symbols;
+  - Code: `module.py:function`.
 - The last step makes the result that is shown.
+- Output file names are not part of the method.
 - State each quantity where it is used, with its equation, units and direction (higher = better or closer).
   - Convert if two quantities run in opposite directions (distance and similarity), and say so.
 
-**Checklist.** Cover each item, or write "n/a". The repo's `CLAUDE.local.md` ("Analysis reports") can add items.
+**Checklist.** A check of the steps, not their layout. Cover each item, or write "n/a". The repo's `CLAUDE.local.md` ("Analysis reports") can add items.
 
 - **Data:**
   - the runs (ids, checkpoint or epoch);

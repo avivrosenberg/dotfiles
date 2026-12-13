@@ -14,6 +14,7 @@ An index page per analysis links them.
 Design files:
 
 - Report page: `report.md`. Read it before you write or restructure a report.
+- Step block: `template/step.html` (Methods and Outputs toggles).
 - Index page: `index.md`.
 
 **Facts only by default.**
@@ -22,6 +23,16 @@ Design files:
 - Conclusions and interpretations are Aviv's.
 - Add only the ones he stated, in the chat, the spec or the project records.
 - Otherwise write "Conclusion: not yet discussed".
+
+**Results, not history.** A report shows the analysis as it is now, and its results.
+
+- Leave out: bugs found and fixed, values "before the fix", comparisons with old or
+  superseded runs, outputs the code no longer makes, review or decision stamps.
+  These go to the project records.
+- State a method choice, with a reason if known ("ceiling: pooled over all test
+  triplets, because..."), not by who/when decided, e.g. not "decided by Aviv on <date>".
+- No dependence on earlier versions of the analysis/report.
+- Changelog (appendix): one line per version that says what the page shows. No story.
 
 ## Files
 
@@ -56,10 +67,12 @@ Design files:
 
 4. **Look at every figure** and note what it shows before you read the notebook markdown.
 
-5. **Write** with `report.md`. Check each step:
-   - its Methods toggle has the full checklist (or "n/a");
-   - each symbol is defined;
-   - each equation is linked to its function;
+5. **Write** with `report.md` and `template/step.html`. Check each step:
+   - Methods: numbered steps from the data to the shown result, each with In and Out
+     lines, the How (equations) apart from the Out, and the Code on its own line;
+   - each symbol is defined in the toggle, or linked to the shared definitions;
+   - the `research-methods` checklist is covered (or "n/a"); it is a check, not the layout;
+   - output file paths are only in the Outputs toggle;
    - each figure has "How to interpret";
    - each non-trivial method has its diagram.
 

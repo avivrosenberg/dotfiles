@@ -169,3 +169,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 
 /* Rows kept for reference only (for example a left-out group) */
 tr.muted td { color: var(--muted); font-style: italic; }
+
+/* Index: one header row per plan step, report rows below it (table class "steps") */
+table.steps tr.step th { background: var(--accent-soft); border-top: 2px solid var(--accent); font-family: var(--font-display); font-size: 1rem; padding-top: 0.7em; }
+table.steps tr.step .status { float: right; font-family: var(--font-body); font-weight: 400; font-size: 0.86rem; color: var(--muted); }
+table.steps thead th { background: transparent; }
